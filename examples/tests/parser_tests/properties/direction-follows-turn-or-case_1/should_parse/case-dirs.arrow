@@ -1,0 +1,3 @@
+a -> case left of _ -> go end.
+b -> case right of _ -> go end.
+c -> case front of _ -> go end.

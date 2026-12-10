@@ -1,0 +1,2 @@
+a -> case front of _ -> case front of _ -> go end end.
+

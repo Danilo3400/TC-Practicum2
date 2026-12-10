@@ -1,0 +1,23 @@
+
+ident -> go, go.
+
+start -> ident, exhaustive1, case front of
+    _ -> nothing
+  end.
+
+exhaustive -> start, case left of
+    Empty    -> nothing;
+    Lambda   -> nothing;
+    Debris   -> nothing;
+    Asteroid -> nothing;
+    Boundary -> nothing
+  end.
+
+exhaustive1 -> start, case left of
+ -- Boundary -> nothing;
+    Lambda -> nothing;
+    Empty -> nothing;
+    Asteroid -> nothing;
+    Debris -> nothing;
+    _ -> nothing
+  end.

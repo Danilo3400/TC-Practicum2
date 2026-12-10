@@ -1,0 +1,38 @@
+-- a comment here
+start -> take,
+         case front of
+           Debris -> go, start, turn right, turn right,
+                     go, turn right, turn right;
+              -- a comment there
+           _      -> nothing
+         end,
+         turn right,
+         s2.
+
+s2    -> take,
+         case front of
+           Debris -> go, start, turn right, turn right,
+                     go, turn right, turn right;
+           _      -> nothing
+         end,
+         turn right, -- a comment everywhere
+         s-.
+
+-- renaming some rules to use + and -
+s-    -> take,
+         case front of
+           Debris -> go, start, turn right, turn right,
+                     go, turn right, turn right;
+           _      -> nothing
+         end,
+         turn right,
+         s+4.
+
+s+4    -> take,
+         case front of
+           Debris -> go, start, turn right, turn right,
+                     go, turn right, turn right;
+           _      -> nothing
+         end,
+         turn right.
+

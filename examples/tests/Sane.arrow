@@ -1,0 +1,26 @@
+
+ident -> go, go.
+
+start -> ident, exhaustive1, case front of
+    _ -> nothing
+  end.
+
+-- this is a comment
+
+exhaustive -> start, case left of
+    Empty -> nothing;
+    Lambda -> nothing;
+    Debris -> nothing;
+    Asteroid -> nothing;
+    Boundary -> nothing
+  end.
+
+exhaustive1 -> start, case left of --this function is very cool!
+    Boundary -> nothing;
+    Lambda -> nothing;
+    Empty -> nothing;
+    Asteroid -> nothing;
+    Debris -> nothing
+  end.
+
+unusedRule -> go, nothing, go, go, nothing.

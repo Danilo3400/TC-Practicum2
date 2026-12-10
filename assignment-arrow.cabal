@@ -1,0 +1,75 @@
+cabal-version:       3.0
+-- This file configures the Haskell build tool Cabal,
+-- e.g. setting which Haskell libraries are available.
+
+-- We recommend not adding any extra dependencies.
+-- The exercises can be solved without touching this file.
+name:                assignment-arrow
+version:             0.2026.0.0
+
+common config
+  default-language:   GHC2024
+  build-depends:
+    , base
+    , containers
+    , array
+  build-tool-depends:
+    , alex:alex
+    , happy:happy
+
+library
+  import: config
+  hs-source-dirs: src/
+  exposed-modules:
+    Arrow.Algebra
+    Arrow.Model
+    Arrow.Interpreter
+    Arrow.Lexer
+    Arrow.Parser
+    ParseLib.Core
+    ParseLib.Derived
+
+executable arrow
+  import: config
+  hs-source-dirs: exe/
+  main-is: Main.hs
+  build-depends:
+    , assignment-arrow
+    , optparse-applicative
+
+flag enable-grade6
+  description: Enable grade 6 tests (may fail if student code is malformed)
+  default: False
+  -- Defaulting to false allows easy overriding with configureFlags
+  manual: True
+
+test-suite autotester
+
+  main-is:            Main.hs
+  hs-source-dirs:     test/
+  other-modules:
+    ArrowTest.Ex1
+    ArrowTest.Ex2
+    ArrowTest.Ex3
+    ArrowTest.Ex4
+    ArrowTest.Ex5
+    ArrowTest.Ex6
+    ArrowTest.Ex7
+    ArrowTest.Ex8
+    ArrowTest.Lib
+
+  if flag(enable-grade6)
+    other-modules:    ArrowTest.Ex6'
+    cpp-options:      -DENABLE_GRADE6
+
+  build-depends:
+    ,base
+    ,containers
+    ,array
+    ,assignment-arrow
+    ,QuickCheck
+    ,dir-traverse
+    ,directory
+    ,filepath
+  type: exitcode-stdio-1.0
+  default-language:    GHC2024

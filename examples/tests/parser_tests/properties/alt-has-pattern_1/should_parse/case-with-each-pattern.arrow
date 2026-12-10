@@ -1,0 +1,5 @@
+a -> case front of _ -> go end.
+b -> case front of Empty -> go end.
+c -> case front of Lambda -> go end.
+d -> case front of Debris -> go end.
+e -> case front of Asteroid -> go end.
